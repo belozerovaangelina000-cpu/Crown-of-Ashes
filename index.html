@@ -49,6 +49,17 @@ h1,h2{font:500 clamp(54px,13vw,78px)/.84 'Cormorant Garamond',serif;margin:0;let
 .tools{position:absolute;z-index:8;top:max(10px,env(safe-area-inset-top));right:12px;display:flex;gap:6px}.tools button{background:#121923cc;border:1px solid #c8b18a70;color:#f0e5d4;font:8px Manrope;padding:7px 9px}
 .modal{position:fixed;inset:0;z-index:12;background:#000c;display:grid;place-items:center;padding:20px}.modal.hidden{display:none}.modalbox{position:relative;background:#1d1720;border:1px solid #c8aa7966;width:min(340px,100%);padding:28px}.modalbox h3{font:500 34px 'Cormorant Garamond';margin:12px 0}.modalbox button:not(.x){display:block;width:100%;padding:12px;margin:7px 0;background:#302632;border:1px solid #c8aa7955;color:#eee;font:12px Manrope;text-align:left}.modalbox p{font-size:9px;color:#a99b9c;line-height:1.6}.x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--gold);font-size:25px}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes dialogueIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes sceneIn{from{opacity:.2;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+
+/* Illustrated palace environments */
+.art .backdrop{background-position:center;background-size:cover;animation:slowDrift 24s ease-in-out infinite alternate}
+.art.ballroom .backdrop{background-image:linear-gradient(180deg,#0b0d1666 0%,#080b10a8 100%),url('./assets/ballroom.svg');background-position:center;background-size:cover}
+.art.library .backdrop{background-image:linear-gradient(180deg,#11141a44 0%,#070b10a8 100%),url('./assets/library.svg');background-position:center;background-size:cover}
+.art.gallery .backdrop,.art.final.no-final .backdrop{background-image:linear-gradient(180deg,#0c142044 0%,#070b10a8 100%),url('./assets/gallery.svg');background-position:center;background-size:cover}
+.art:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#05070a44,transparent 18%,transparent 82%,#05070a55);mix-blend-mode:multiply}
+.art .arch{z-index:1;opacity:.34}
+.art .window{z-index:1;opacity:.24}
+.art .candle{z-index:1;opacity:.55}
+@keyframes slowDrift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.08) translateY(-8px)}}
 @media(min-width:700px){.stage{width:min(100vw,520px)}.dialogue{left:16px;right:16px;padding:30px 22px 15px}.text{font-size:22px}}
 @media(max-height:700px){.dialogue{bottom:max(8px,env(safe-area-inset-bottom));padding:24px 14px 9px}.text{font-size:17px;min-height:36px}.thought{font-size:13px}.choice{padding:8px;font-size:14px}.footer{margin-top:7px;padding-top:6px}}
 </style></head>
