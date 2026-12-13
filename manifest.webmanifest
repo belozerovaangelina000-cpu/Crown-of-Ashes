@@ -1,0 +1,10 @@
+{
+  "name": "Корона из пепла — Адриан",
+  "short_name": "Корона из пепла",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100d12",
+  "theme_color": "#100d12",
+  "description": "Интерактивная визуальная новелла: любовная линия Адриана и Элеоноры."
+}
