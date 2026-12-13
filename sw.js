@@ -1,4 +1,4 @@
-const CACHE = "crown-of-ashes-v2";
+const CACHE = "crown-of-ashes-v3";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./assets/ballroom.svg", "./assets/library.svg", "./assets/gallery.svg",
