@@ -32,7 +32,8 @@ h1,h2{font:500 clamp(48px,12vw,76px)/.86 'Cormorant Garamond',serif;margin:0;let
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}
 @media(min-width:700px){.stage{padding-top:22px}.art{aspect-ratio:4/5;max-height:62svh}.dialogue{padding:20px 24px}.text{font-size:21px}}
 @media(max-height:700px){.art{max-height:44svh;min-height:200px;aspect-ratio:4/3}.dialogue{padding:12px 14px}.text{font-size:16px;min-height:40px}.stage{padding-top:6px}}
-</style></head>
+</style><link rel="manifest" href="./manifest.webmanifest">
+</head>
 <body>
 <header class="top"><div class="sigil">♛</div><div class="brand"><b>КОРОНА ИЗ ПЕПЛА</b><small>АДРИАН ВАЛЕРИАН · ЭПИЗОД I</small></div><div class="tools"><button id="auto">AUTO</button><button id="menu">☰</button></div></header>
 <section id="cover" class="screen cover active"><div class="cover-inner"><div class="kicker">ЛЮБОВНАЯ ВЕТКА</div><div class="ornament">✦ ━━━━━ ♛ ━━━━━ ✦</div><h1>Право на<br><em>последнее слово</em></h1><p>Он привык, что ему не отказывают.<br>Она не привыкла уступать.</p><button class="gold" id="start">НАЧАТЬ ИСТОРИЮ　→</button><div class="foot">ИНТЕРАКТИВНАЯ НОВЕЛЛА · ВЫБОРЫ ВЛИЯЮТ НА ОТНОШЕНИЯ</div></div></section>
@@ -85,4 +86,5 @@ function fresh(){state={i:0,history:[],picked:{},stats:{interest:0,respect:0,inf
 $("start").onclick=fresh;$("again").onclick=fresh;$("next").onclick=advance;$("back").onclick=retreat;$("menu").onclick=()=>$("modal").classList.remove("hidden");$("close").onclick=()=>$("modal").classList.add("hidden");$("resume").onclick=()=>$("modal").classList.add("hidden");$("restart").onclick=()=>{$("modal").classList.add("hidden");fresh()};
 let autoTimer;$("auto").onclick=()=>{state.auto=!state.auto;$("auto").textContent=state.auto?"AUTO ON":"AUTO";if(state.auto)autoStep();else clearTimeout(autoTimer)};function autoStep(){clearTimeout(autoTimer);if(!state.auto)return;autoTimer=setTimeout(()=>{if(!scenes[state.i].choice){advance();autoStep()}else{state.auto=false;$("auto").textContent="AUTO"}},2400)}
 try{const old=JSON.parse(localStorage.getItem("coa-adrian"));if(old&&Number.isInteger(old.i)){state=old;$("start").textContent="ПРОДОЛЖИТЬ ИСТОРИЮ →";$("start").onclick=()=>{show("game");render()}}}catch(e){}
-</script></body></html>
+</script><script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
