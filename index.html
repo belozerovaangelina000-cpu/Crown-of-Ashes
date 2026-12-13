@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b10"><title>Корона из пепла — Пепел короны</title>
+<meta name="theme-color" content="#090b10"><link rel="manifest" href="./manifest.webmanifest"><title>Корона из пепла — Пепел короны</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -120,7 +120,7 @@ let typingTimer=null,typingFull='',typingPos=0;
 const points={defiant:[1,3,2],calm:[1,2,2],tease:[2,1,1],dance:[2,1,1],refuse:[0,3,2],question:[1,2,3],listen:[2,1,1],boundary:[1,3,2],challenge:[2,2,2]};
 function recalc(){state.stats={interest:0,respect:0,influence:0};Object.values(state.picked).forEach(v=>{const p=points[v];if(p){state.stats.interest+=p[0];state.stats.respect+=p[1];state.stats.influence+=p[2]}})}
 function save(){try{localStorage.setItem("coa-adrian-v3",JSON.stringify(state))}catch(e){}}
-function updateStatus(){recalc();const rows=[["Interest",state.stats.interest,6],["Respect",state.stats.respect,8],["Influence",state.stats.influence,7]];rows.forEach(([key,value,max])=>{const label=$("stat"+key),bar=$("bar"+key);if(label)label.textContent=value;if(bar)bar.style.width=Math.min(100,value/max*100)+"%"})}
+function updateStatus(){recalc();const rows=[["Interest",state.stats.interest,6],["Respect",state.stats.respect,9],["Influence",state.stats.influence,7]];rows.forEach(([key,value,max])=>{const label=$("stat"+key),bar=$("bar"+key);if(label)label.textContent=value;if(bar)bar.style.width=Math.min(100,value/max*100)+"%"})}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
 function finishTyping(){if(typingTimer){clearInterval(typingTimer);typingTimer=null}typingPos=typingFull.length;$("line").textContent=typingFull}
 function startTyping(value){if(typingTimer)clearInterval(typingTimer);typingFull=value;typingPos=0;$("line").textContent="";typingTimer=setInterval(()=>{typingPos=Math.min(typingFull.length,typingPos+2);$("line").textContent=typingFull.slice(0,typingPos);if(typingPos>=typingFull.length){clearInterval(typingTimer);typingTimer=null}},22)}
